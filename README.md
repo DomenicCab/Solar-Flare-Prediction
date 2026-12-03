@@ -26,8 +26,8 @@ Flares were matched to SHARP regions by NOAA region number, using JSOC's [HARP-t
 | DLSTM | `Flare_DLSTM_CleanData_Colab.ipynb` | Past 48 hours |
 | 1D CNN | `Flare_1DCNN_CleanData_Colab.ipynb` | Past 24 hours |
 | MiniRocket | `Flare_MiniRocket_CleanData_Colab.ipynb` | Past 24 hours |
-| EBM | [notebook] | Current hour + 3- and 6-hour changes |
-| Mamba | [notebook] | Past 48 hours |
+| EBM | `EBM.ipnyb` | Current hour + 3- and 6-hour changes |
+| Mamba | `Mamba.ipynb`| Past 24 hours |
 | ViT / Swin | [notebook] | Magnetogram images (in progress) |
 
 ## How to run
