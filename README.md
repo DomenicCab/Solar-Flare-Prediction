@@ -28,6 +28,7 @@ Each cutout was located using the JSOC coordinates for its own timestamp - the f
 **Storage:** images are packed one file per active region rather than one per image - `sharp_packed/<HARPNUM>.npy`, shape `(n_hours, 224, 224)` - which reduces the file count from ~280,000 to ~1,600 and makes loading reliable. `packed_index.csv` maps every row to its HARP and position within that region's array.
 
 **Image dataset:**
+
 `final_with_images.csv`
 (https://drive.google.com/file/d/1Sf1GSP-bTwNq1FBaojb2SQEiKtPTs75L/view?usp=drive_link)
 
