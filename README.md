@@ -49,7 +49,8 @@ Each cutout was located using the JSOC coordinates for its own timestamp - the f
 | MiniRocket | `Flare_MiniRocket_CleanData_Colab.ipynb` | Past 24 hours |
 | EBM | `EBM.ipnyb` | Current hour + 3- and 6-hour changes |
 | Mamba | `Mamba.ipynb`| Past 24 hours |
-| ViT / Swin | [notebook] | Magnetogram images (in progress) |
+| Swin | `Swin.ipynb` | Magnetogram cutouts |
+| ViT | `ViT.ipynb` | Magnetogram cutouts |
 
 ## How to run
 
