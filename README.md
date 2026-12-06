@@ -17,6 +17,26 @@ Flares were matched to SHARP regions by NOAA region number, using JSOC's [HARP-t
 
 **Final dataset:** `flares_dataset.csv` ([https://drive.google.com/file/d/1ChTuN72NsGU-3hWdJ1gqfW-UhLBS-95U/view?usp=sharing](https://drive.google.com/file/d/1RGRjS7M97Uedr1gxe5Ksk4278T2MyxTZ/view?usp=sharing))
 
+### Image Data
+The image-based models (Swin and ViT) additionally use active-region **magnetogram cutouts** from the same SHARP series.
+- **HMI SHARP CEA `Br` cutouts (inputs):** one 224 x 224 radial magnetic field map per region-hour, from series `hmi.sharp_cea_720s`, segment `Br`, via JSOC. CEA (Cylindrical Equal Area) means the patch is region-centered and corrected for limb foreshortening, so a region looks the same near the solar limb as at disk center. Each pixel is a measured field strength in Gauss, not a rendered image, so the image branch and the 16-parameter branch describe the same physical quantity.
+
+Each cutout was located using the JSOC coordinates for its own timestamp - the flux-weighted centroid (`LAT_FWT`, `LON_FWT`) and the bounding box (`LAT_MIN/MAX`, `LON_MIN/MAX`) - since an active region's position drifts as the Sun rotates. Arrays were cleaned (non-finite values -> 0), clipped to ±1000 G and scaled to [-1, 1], resized to 224 x 224, and stored as `float16`.
+
+**Rows without a usable image were dropped:** those with no matching JSOC coordinate record, those missing SHARP parameters, and those with `|LON_FWT| ≥ 60°` (too foreshortened or clipped even in CEA). From 675,750 tabular rows this leaves 443,685 candidates, of which 282,537 rows across 1,616 active regions have a downloaded image.
+
+**Storage:** images are packed one file per active region rather than one per image - `sharp_packed/<HARPNUM>.npy`, shape `(n_hours, 224, 224)` - which reduces the file count from ~280,000 to ~1,600 and makes loading reliable. `packed_index.csv` maps every row to its HARP and position within that region's array.
+
+**Image dataset:**
+`final_with_images.csv`
+(https://drive.google.com/file/d/1Sf1GSP-bTwNq1FBaojb2SQEiKtPTs75L/view?usp=drive_link)
+
+`packed_index.csv`
+(https://drive.google.com/file/d/1dj_oTk0qltOzgMErtuNNqaPglMWekV40/view?usp=drive_link)
+
+`sharp_packed` folder
+(https://drive.google.com/drive/folders/1KrMTUWEoiUs9oUyCXhB1QJczq82uXdm0?usp=drive_link)
+
 ## Models
 
 | Model | Notebook | Input |
